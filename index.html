@@ -70,6 +70,7 @@ textarea::placeholder{color:var(--muted)}
 
 .tools{margin:22px 16px 0;display:grid;gap:10px}
 .tools button{padding:13px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:15px;text-align:left}
+#sync{margin:0;color:var(--muted);font-size:14px}
 .tools small{display:block;color:var(--muted);font-size:13px}
 #dump{display:none;height:140px;font-size:12px}
 
@@ -119,7 +120,8 @@ textarea::placeholder{color:var(--muted)}
   </section>
 
   <section class="tools">
-    <button id="copy">기록 복사<small>평가한 내용을 글로 복사합니다. Claude에게 붙여넣으면 Notion 표에 반영됩니다.</small></button>
+    <p id="sync" role="status"></p>
+    <button id="copy">기록 복사<small>평가한 내용을 글로 복사합니다. 자동 저장이 꺼져 있을 때 쓰는 예비 방법입니다.</small></button>
     <textarea id="dump" readonly aria-label="기록"></textarea>
   </section>
 </div>
@@ -147,6 +149,54 @@ textarea::placeholder{color:var(--muted)}
   try{var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.log) store=Object.assign(store,s)}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
   function rec(id){return store.log[id]||(store.log[id]={})}
+
+  // ---- 자동 저장 (Supabase) ----
+  var SB='https://wlxurocedcjyhvonotbw.supabase.co/rest/v1/rpc/', SBK='sb_publishable_eq0AKeqQXlzUHMRwIWJLkA_ZfNWlyzm';
+  var akey=null;
+  try{
+    var m=/^#k=([\w-]{8,})$/.exec(location.hash);
+    if(m){localStorage.setItem(KEY+'.key',m[1]); history.replaceState(null,'',location.pathname)}
+    akey=localStorage.getItem(KEY+'.key');
+  }catch(e){}
+  if(!store.dirty) store.dirty=[];
+  Object.keys(store.log).forEach(function(id){var r=store.log[id]; if(!r.u){r.u=Date.parse(r.at||'')||Date.now(); if(store.dirty.indexOf(id)<0) store.dirty.push(id)}});
+  var syncState=akey?'idle':'off', pushT=null, pushing=false;
+  function rpc(fn,body,keep){
+    return fetch(SB+fn,{method:'POST',keepalive:!!keep,headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(res){ if(!res.ok){var e=new Error('http '+res.status); e.status=res.status; throw e} return res.json() });
+  }
+  function row(id){var r=store.log[id]||{}; return {id:id,r:r.r||'',p:r.p||[],why:r.why||'',cand:!!r.cand,heard:!!r.heard,blocked:!!r.blocked,u:r.u||0}}
+  function drawSync(){
+    var el=document.getElementById('sync'); if(!el) return;
+    var n=store.dirty.length;
+    el.textContent = syncState==='off' ? '이 휴대폰에만 저장 중입니다. 자동 저장은 연결 링크로 한 번 열어야 켜집니다.'
+      : syncState==='denied' ? '연결 키가 맞지 않아 자동 저장이 꺼졌습니다. 연결 링크로 다시 열어 주세요.'
+      : syncState==='error' ? '인터넷 연결을 기다리는 중입니다. '+n+'곡이 이 휴대폰에 보관되어 있습니다.'
+      : n ? '저장하는 중입니다.' : '자동 저장 켜짐. 모든 평가가 저장되었습니다.';
+  }
+  function push(keep){
+    if(!akey||syncState==='denied'||pushing||!store.dirty.length) return;
+    var ids=store.dirty.slice(), rows=ids.map(row); pushing=true;
+    rpc('dj_save',{p_key:akey,p_rows:rows},keep).then(function(){
+      store.dirty=store.dirty.filter(function(id){var i=ids.indexOf(id); return i<0||(store.log[id]||{}).u!==rows[i].u});
+      syncState='idle'; save();
+    }).catch(function(e){ syncState=(e.status===403||e.status===401)?'denied':'error' })
+      .then(function(){ pushing=false; drawSync(); if(store.dirty.length&&syncState==='idle') schedule() });
+  }
+  function schedule(){clearTimeout(pushT); pushT=setTimeout(push,1200)}
+  function touch(id){var r=rec(id); r.u=Date.now(); if(store.dirty.indexOf(id)<0) store.dirty.push(id); save(); drawSync(); schedule()}
+  function pull(){
+    if(!akey) return Promise.resolve();
+    return rpc('dj_load',{p_key:akey}).then(function(rows){
+      (rows||[]).forEach(function(x){
+        var l=store.log[x.id];
+        if(!l||(x.u||0)>(l.u||0)){ store.log[x.id]={r:x.r||undefined,p:x.p||[],why:x.why||'',cand:!!x.cand,heard:!!x.heard,blocked:!!x.blocked,u:x.u||0}; store.dirty=store.dirty.filter(function(d){return d!==x.id}) }
+      });
+      syncState='idle'; save();
+    }).catch(function(e){ syncState=(e.status===403||e.status===401)?'denied':'error' });
+  }
+  window.addEventListener('online',function(){ if(syncState==='error'){syncState='idle'} push() });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') push(true) });
 
   // ---- 상태 ----
   var cur=byId[store.cur]?store.cur:null, player=null, ready=false, started=false, tryIdx=0, lock=null;
@@ -227,12 +277,12 @@ textarea::placeholder{color:var(--muted)}
       events:{
         onReady:function(){ready=true;player.playVideo()},
         onStateChange:function(e){
-          if(e.data===YT.PlayerState.ENDED){ rec(cur).heard=true; save(); var n=step(1); if(n) load(n); else {draw(); showCover('이 시대의 곡을 모두 들었습니다. 다른 시대를 골라 보세요.')} }
+          if(e.data===YT.PlayerState.ENDED){ rec(cur).heard=true; touch(cur); var n=step(1); if(n) load(n); else {draw(); showCover('이 시대의 곡을 모두 들었습니다. 다른 시대를 골라 보세요.')} }
         },
         onError:function(){
           var t=byId[cur]; tryIdx++;
           if(t.yt[tryIdx]){ player.loadVideoById(t.yt[tryIdx]); return }
-          rec(cur).blocked=true; save();
+          rec(cur).blocked=true; touch(cur);
           showCover('이 곡은 여기서 재생이 막혀 있습니다.','https://www.youtube.com/watch?v='+t.yt[0]);
           var failed=cur; setTimeout(function(){ if(cur===failed){var n=step(1); if(n) load(n)} },6000);
         }
@@ -248,12 +298,12 @@ textarea::placeholder{color:var(--muted)}
   $('prev').addEventListener('click',function(){var n=step(-1); if(n){ if(started) load(n); else {cur=n;store.cur=n;save();draw()} }});
   $('next').addEventListener('click',function(){var n=step(1); if(n){ if(started) load(n); else {cur=n;store.cur=n;save();draw()} }});
   $('onlyNew').addEventListener('click',function(){store.onlyNew=!store.onlyNew;save();draw()});
-  $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b||!cur) return; var r=rec(cur), p=r.p||(r.p=[]), i=p.indexOf(b.textContent); if(i>=0) p.splice(i,1); else p.push(b.textContent); save(); b.setAttribute('aria-pressed',i<0) });
-  $('why').addEventListener('input',function(){ if(!cur) return; rec(cur).why=this.value; save() });
-  $('cand').addEventListener('change',function(){ if(!cur) return; rec(cur).cand=this.checked; save() });
+  $('chips').addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b||!cur) return; var r=rec(cur), p=r.p||(r.p=[]), i=p.indexOf(b.textContent); if(i>=0) p.splice(i,1); else p.push(b.textContent); touch(cur); b.setAttribute('aria-pressed',i<0) });
+  $('why').addEventListener('input',function(){ if(!cur) return; rec(cur).why=this.value; touch(cur) });
+  $('cand').addEventListener('change',function(){ if(!cur) return; rec(cur).cand=this.checked; touch(cur) });
   document.querySelector('.rate').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b||!cur) return;
-    var r=rec(cur), was=r.r; r.r=b.dataset.r; r.heard=true; r.at=new Date().toISOString(); save();
+    var r=rec(cur), was=r.r; r.r=b.dataset.r; r.heard=true; r.at=new Date().toISOString(); touch(cur);
     toast(RLABEL[r.r]+'으로 저장');
     if(was){ draw(); return }               // 이미 평가한 곡을 고칠 때는 넘어가지 않는다
     var n=step(1); if(n&&started) load(n); else draw();
@@ -276,7 +326,8 @@ textarea::placeholder{color:var(--muted)}
   cur=pickStart(); store.cur=cur;
   var unrated=T.filter(function(t){return !(store.log[t.id]||{}).r}).length;
   $('start').textContent=Object.keys(store.log).length?'이어서 듣기':'듣기 시작';
-  draw();
+  draw(); drawSync();
+  pull().then(function(){ if(!started){ if(cur&&!isNew(byId[cur])) cur=null; cur=pickStart();store.cur=cur} $('start').textContent=Object.keys(store.log).length?'이어서 듣기':'듣기 시작'; draw(); drawSync(); push() });
   window.onYouTubeIframeAPIReady=function(){};
   var s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
 })();
