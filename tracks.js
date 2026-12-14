@@ -802,5 +802,257 @@ window.TRACKS = [
    "95dB-ObZ7Ho",
    "fILC3F3gPCw"
   ]
+ },
+ {
+  "id": "kolter-trapped",
+  "era": "now",
+  "year": 2026,
+  "artist": "Kolter",
+  "title": "Trapped",
+  "note": "2026년 6월 Beatport 딥하우스 1위",
+  "yt": [
+   "VEBepAlBXQQ",
+   "PxG5_5IqxCA"
+  ]
+ },
+ {
+  "id": "cam-stockman-into-my-life",
+  "era": "now",
+  "year": 2026,
+  "artist": "Cam Stockman feat. Joyce Sims",
+  "title": "Into My Life",
+  "note": "Beatport 2026 상반기 딥하우스 베스트",
+  "yt": [
+   "NjcmP8qLDmA",
+   "1dnkF7jI0yE"
+  ]
+ },
+ {
+  "id": "dam-swindle-i-met-her-last-summer",
+  "era": "now",
+  "year": 2026,
+  "artist": "Dam Swindle",
+  "title": "I Met Her Last Summer",
+  "note": "2026년 9월 Traxsource 딥하우스 상위",
+  "yt": [
+   "VT-9_Hngvzs",
+   "sw5ez7-lgcs"
+  ]
+ },
+ {
+  "id": "anotr-talk-to-you",
+  "era": "now",
+  "year": 2026,
+  "artist": "ANOTR feat. 54 Ultra",
+  "title": "Talk To You",
+  "note": "Beatportal 2026 베스트 50",
+  "yt": [
+   "2LDPHjXMOEM",
+   "ajUMhpotf8k"
+  ]
+ },
+ {
+  "id": "chloe-caillet-luke-alessi-change",
+  "era": "now",
+  "year": 2026,
+  "artist": "Chloé Caillet & Luke Alessi",
+  "title": "Change",
+  "note": "Beatportal 2026 베스트 50",
+  "yt": [
+   "Cw7mqLkHOMM",
+   "aUGKBy3Jq0s"
+  ]
+ },
+ {
+  "id": "franky-rizardo-shinjuku",
+  "era": "now",
+  "year": 2026,
+  "artist": "Franky Rizardo",
+  "title": "Shinjuku",
+  "note": "Beatportal 2026 베스트 50",
+  "yt": [
+   "7XhUHYQNbzk",
+   "WP1a5pBLctc"
+  ]
+ },
+ {
+  "id": "oskido-salima-chica-argento-dust-bun-xapa-tiki-tiki-2-0",
+  "era": "now",
+  "year": 2026,
+  "artist": "Oskido, Salima Chica, Argento Dust & Bun Xapa",
+  "title": "Tiki Tiki 2.0",
+  "note": "Beatportal 2026 베스트 50, 아프로 하우스",
+  "yt": [
+   "3wfcS_FSYx4",
+   "KNuxQVqRyx4"
+  ]
+ },
+ {
+  "id": "brunello-hilel-lev-apathy",
+  "era": "now",
+  "year": 2026,
+  "artist": "Brunello & Hilel Lev",
+  "title": "Apathy",
+  "note": "2026년 9월 Beatport 딥하우스 2위",
+  "yt": [
+   "QFEE4Eoh01E",
+   "zHcOjvYRWjo"
+  ]
+ },
+ {
+  "id": "prince-kaybee-heno-babayo",
+  "era": "now",
+  "year": 2026,
+  "artist": "Prince Kaybee",
+  "title": "Heno Babayo",
+  "note": "2026년 6월 발매, 아프로 하우스",
+  "yt": [
+   "bZcnDYr4ziA",
+   "XRuem4zFjiI"
+  ]
+ },
+ {
+  "id": "gorge-keep-on-movin",
+  "era": "now",
+  "year": 2026,
+  "artist": "Gorge",
+  "title": "Keep On Movin'",
+  "note": "Dubiks 2026 딥하우스 베스트 40",
+  "yt": [
+   "U8-bcffzvdo",
+   "P-0NZmGXJK4"
+  ]
+ },
+ {
+  "id": "locky-luke-dean-max-dean-can-t-decide",
+  "era": "now",
+  "year": 2025,
+  "artist": "Locky, Luke Dean & Max Dean",
+  "title": "Can't Decide",
+  "note": "2025 Beatport 딥하우스 판매 1위",
+  "yt": [
+   "Q78In7Unijo",
+   "4oSjO9FP5t4"
+  ]
+ },
+ {
+  "id": "mita-gami-all-by-myself",
+  "era": "now",
+  "year": 2025,
+  "artist": "Mita Gami",
+  "title": "All By Myself",
+  "note": "2025 Beatport 딥하우스 판매 2위",
+  "yt": [
+   "DSBTOJQS3j8",
+   "cHYbMLo5PMU"
+  ]
+ },
+ {
+  "id": "josh-baker-omar-back-it-up",
+  "era": "now",
+  "year": 2025,
+  "artist": "Josh Baker & Omar+",
+  "title": "Back It Up",
+  "note": "2025 Beatport 딥하우스 판매 3위",
+  "yt": [
+   "Gfp5frp-F74",
+   "Ls76ISA-4hc"
+  ]
+ },
+ {
+  "id": "rufus-du-sol-lately-adam-ten-mita-gami-remix",
+  "era": "now",
+  "year": 2025,
+  "artist": "RÜFÜS DU SOL",
+  "title": "Lately (Adam Ten & Mita Gami Remix)",
+  "note": "2025 Beatport 딥하우스 판매 5위",
+  "yt": [
+   "tSLBNDCR6ZU",
+   "PagoeQORvYI"
+  ]
+ },
+ {
+  "id": "anotr-erik-bandt-how-you-feel",
+  "era": "now",
+  "year": 2025,
+  "artist": "ANOTR & Erik Bandt feat. Leven Kali",
+  "title": "How You Feel",
+  "note": "2025 Beatport 딥하우스 판매 8위",
+  "yt": [
+   "-ljiRj6LJOs",
+   "OmQupct7buY"
+  ]
+ },
+ {
+  "id": "maesic-marshall-jefferson-life-is-simple-move-your-body",
+  "era": "now",
+  "year": 2025,
+  "artist": "Maesic & Marshall Jefferson feat. Salomé Das",
+  "title": "Life Is Simple (Move Your Body)",
+  "note": "2025 Beatport 아프로 하우스 판매 1위. 80s 시카고 탭의 Move Your Body를 다시 쓴 곡",
+  "yt": [
+   "-sIYqd-Lxzo",
+   "jH60oDOVyn8"
+  ]
+ },
+ {
+  "id": "unfazed-a-gira",
+  "era": "now",
+  "year": 2025,
+  "artist": "Unfazed",
+  "title": "A Gira",
+  "note": "2025 Beatport 아프로 하우스 판매 2위",
+  "yt": [
+   "Jogebq68dyg",
+   "kpiC8zw3IVE"
+  ]
+ },
+ {
+  "id": "keinemusik-me-rampa-adam-port-say-what",
+  "era": "now",
+  "year": 2025,
+  "artist": "Keinemusik (&ME, Rampa, Adam Port) feat. Chuala",
+  "title": "Say What",
+  "note": "2025 Beatport 아프로 하우스 판매 3위",
+  "yt": [
+   "1EVeFp-oKZg",
+   "OYFYUXrBQH4"
+  ]
+ },
+ {
+  "id": "emanuele-esposito-gianni-romano-it-s-not-right-friends-remake",
+  "era": "now",
+  "year": 2025,
+  "artist": "Emanuele Esposito & Gianni Romano feat. Helen Tesfazghi",
+  "title": "It's Not Right (&friends Remake)",
+  "note": "2025 Beatport 아프로 하우스 판매 4위",
+  "yt": [
+   "3pw9FJA_3RA",
+   "CQtz8ZLMpt0"
+  ]
+ },
+ {
+  "id": "adam-port-stryv-malachiii-positions",
+  "era": "now",
+  "year": 2025,
+  "artist": "Adam Port, Stryv & Malachiii",
+  "title": "Positions",
+  "note": "2025 Beatport 아프로 하우스 판매 5위",
+  "yt": [
+   "uOb0aBtAUac",
+   "XWc2ghgZksM"
+  ]
+ },
+ {
+  "id": "me-black-coffee-the-rapture-pt-iii",
+  "era": "now",
+  "year": 2025,
+  "artist": "&ME & Black Coffee",
+  "title": "The Rapture Pt.III",
+  "note": "2025년 12월 Keinemusik 발매",
+  "yt": [
+   "MOenJHdj8ro",
+   "KNnzWaehR6s"
+  ]
  }
 ];
