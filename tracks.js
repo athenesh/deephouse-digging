@@ -1054,5 +1054,197 @@ window.TRACKS = [
    "MOenJHdj8ro",
    "KNnzWaehR6s"
   ]
+ },
+ {
+  "id": "root-zeds-dead-lost-you",
+  "era": "root",
+  "year": 2014,
+  "artist": "Zeds Dead feat. Twin Shadow & D'Angelo Lacy",
+  "title": "Lost You",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "VJm7IPrBmLY",
+   "hLsGaTn7w90"
+  ]
+ },
+ {
+  "id": "root-zeds-dead-diplo-blame",
+  "era": "root",
+  "year": 2016,
+  "artist": "Zeds Dead & Diplo feat. Elliphant",
+  "title": "Blame",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "BwhdHAbuiz4",
+   "rz7d-4aWo5w"
+  ]
+ },
+ {
+  "id": "root-galantis-runaway-u-i",
+  "era": "root",
+  "year": 2014,
+  "artist": "Galantis",
+  "title": "Runaway (U & I)",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "5XR7naZ_zZA",
+   "eFYtTVa1Kv4"
+  ]
+ },
+ {
+  "id": "root-galantis-you",
+  "era": "root",
+  "year": 2014,
+  "artist": "Galantis",
+  "title": "You",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "-y11kJzwe4Y",
+   "78LjlRHxR7k"
+  ]
+ },
+ {
+  "id": "root-gorgon-city-ready-for-your-love",
+  "era": "root",
+  "year": 2014,
+  "artist": "Gorgon City feat. MNEK",
+  "title": "Ready for Your Love",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "8B93tgRxMuE",
+   "AH_BNvwPR10"
+  ]
+ },
+ {
+  "id": "root-gorgon-city-go-all-night",
+  "era": "root",
+  "year": 2014,
+  "artist": "Gorgon City feat. Jennifer Hudson",
+  "title": "Go All Night",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "8OSAsmRORpw",
+   "8othuxySuK0"
+  ]
+ },
+ {
+  "id": "root-gorgon-city-all-four-walls",
+  "era": "root",
+  "year": 2016,
+  "artist": "Gorgon City feat. Vaults",
+  "title": "All Four Walls",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "AXu5gmZ-fvs",
+   "pk0wdvjr4ZQ"
+  ]
+ },
+ {
+  "id": "root-adventure-club-wonder",
+  "era": "root",
+  "year": 2013,
+  "artist": "Adventure Club feat. The Kite String Tangle",
+  "title": "Wonder",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "WinkoZiOYQc",
+   "rYNjfb60AyM"
+  ]
+ },
+ {
+  "id": "root-odesza-say-my-name",
+  "era": "root",
+  "year": 2014,
+  "artist": "ODESZA feat. Zyra",
+  "title": "Say My Name",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "QMssNXBCCl0",
+   "HdzI-191xhU"
+  ]
+ },
+ {
+  "id": "root-clean-bandit-jess-glynne-real-love",
+  "era": "root",
+  "year": 2014,
+  "artist": "Clean Bandit & Jess Glynne",
+  "title": "Real Love",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "qdo_-U4PEsk",
+   "dBpSyq4Hyi4"
+  ]
+ },
+ {
+  "id": "root-clean-bandit-tears",
+  "era": "root",
+  "year": 2016,
+  "artist": "Clean Bandit feat. Louisa Johnson",
+  "title": "Tears",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "dc-nyGo0aC8",
+   "X0piYEIOIkM"
+  ]
+ },
+ {
+  "id": "root-kove-searching",
+  "era": "root",
+  "year": 2013,
+  "artist": "Kove",
+  "title": "Searching",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "4j3u9fxHMkI",
+   "CDqoZDzqXQM"
+  ]
+ },
+ {
+  "id": "root-calvin-harris-rag-n-bone-man-giant",
+  "era": "root",
+  "year": 2019,
+  "artist": "Calvin Harris & Rag'n'Bone Man",
+  "title": "Giant",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "ir6nk2zrMG0",
+   "eGPZtvOBkRQ"
+  ]
+ },
+ {
+  "id": "root-major-lazer-showtek-believer",
+  "era": "root",
+  "year": 2016,
+  "artist": "Major Lazer & Showtek",
+  "title": "Believer",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "Aa8p_6BJ4R4",
+   "JrPCtoBuqlE"
+  ]
+ },
+ {
+  "id": "root-survivor-eye-of-the-tiger",
+  "era": "root",
+  "year": 1982,
+  "artist": "Survivor",
+  "title": "Eye of the Tiger",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "btPJPFnesV4",
+   "QHP3dOq6HFg"
+  ]
+ },
+ {
+  "id": "root-eminem-lose-yourself",
+  "era": "root",
+  "year": 2002,
+  "artist": "Eminem",
+  "title": "Lose Yourself",
+  "note": "내가 고른 뿌리 곡",
+  "yt": [
+   "7YuAzR2XVAM",
+   "xFYQQPAOz7Y"
+  ]
  }
 ];
